@@ -1,1 +1,27 @@
-# blueslam
+# 📱 Blueslam 
+
+**Blueslam** is a proof-of-concept Android application designed to replicate the legendary "Zero-Click" Bluetooth transfer experience of the classic **Nokia Slam** feature.
+
+Instead of relying on modern Android's High-Level APIs (which force users to interact with a system UI / Device Picker), Blueslam dives deep into the Low-Level Bluetooth Protocol. It uses custom OBEX OPP (Object Push Profile) via RFCOMM Sockets to seamlessly transfer files to the nearest device in the room without a single extra tap.
+
+## ✨ Key Features
+* **Zero-Click Transfer:** Triggered directly from Android's native Gallery Share Menu. No in-app buttons required.
+* **Auto-Discovery Radar:** Automatically scans for Bluetooth devices for 4 seconds.
+* **RSSI Sorting Algorithm:** Sorts devices by signal strength and automatically connects to the closest one (the loudest signal).
+* **UI Bypass:** Bypasses Android's native `Intent.ACTION_SEND` device picker by building a standalone OBEX client.
+* **Haptic Feedback:** Vibrates upon successful target lock, mimicking physical device collision.
+
+## 🛠 Under the Hood (The Architecture)
+Modern Android hides the `javax.obex` framework from developers (`@hide` annotation) to prevent background file transfers. To bypass this, Blueslam incorporates the raw `javax.obex` source code directly from the **Android Open Source Project (AOSP)**. 
+
+By coupling the AOSP OBEX engine with a custom `BluetoothSocket` wrapper, the app essentially acts as an independent OBEX Client, completely invisible to the OS's native Bluetooth sharing UI.
+
+## 🚀 How to Use
+1. Install the APK on the sender's device.
+2. Ensure the receiving device has Bluetooth turned on and is discoverable (or is running an OBEX Daemon with auto-accept enabled).
+3. Open the Gallery, select a photo, and tap **Share -> Blueslam**.
+4. Hold the devices close together. The app will lock onto the nearest signal and transfer the file automatically.
+
+## 📜 Credits & License
+* The `javax.obex` packages used in this project are derived from the [Android Open Source Project (AOSP)](https://android.googlesource.com/).
+* Developed as an educational archive and a tribute to retro mobile tech.
