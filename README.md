@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>📱 - Slam via Bluetooth!</b></p>
+<p align="center"><b>📱 Slam via Bluetooth!</b></p>
 
 **Blueslam** is a proof-of-concept Android application designed to replicate the legendary "zero-click" Bluetooth transfer experience of the classic **Nokia Slam** feature.
 
@@ -19,7 +19,7 @@ Instead of relying on modern Android's High-Level APIs (which force users to int
 * **UI Bypass:** Bypasses Android's native `Intent.ACTION_SEND` device picker by building a standalone OBEX client.
 * **Haptic Feedback:** Vibrates upon successful target lock, mimicking physical device collision.
 
-## 🛠 Under the Hood (The Architecture)
+## Under the Hood (The Architecture)
 Modern Android hides the `javax.obex` framework from developers (`@hide` annotation) to prevent background file transfers. To bypass this, Blueslam incorporates the raw `javax.obex` source code directly from the **Android Open Source Project (AOSP)**. 
 
 By coupling the AOSP OBEX engine with a custom `BluetoothSocket` wrapper, the app essentially acts as an independent OBEX Client, completely invisible to the OS's native Bluetooth sharing UI.
@@ -40,7 +40,7 @@ unknown sources when asked). Blueslam isn't distributed on the Play Store.
 
 The full source code for each version is attached to its release as a .zip. Open it in
 Android Studio. 
-*<source code will be attached soon>*
+*(source code will be attached soon)*
 
 ## Credits & License
 
