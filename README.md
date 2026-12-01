@@ -35,11 +35,6 @@ unknown sources when asked). Blueslam isn't distributed on the Play Store.
 3. Open the desired file, e.g. Photos/Videos and tap **Share -> Blueslam**.
 4. Hold the devices close together. The app will lock onto the nearest signal and transfer the file automatically.
 
-## 🖥️ Source code
-
-The full source code for each version is attached to its release as a .zip. Open it in Android Studio. 
-*(source code will be attached soon)*
-
 ## 🛡️ Google Play Protect Notice & Security
 
 We want to be completely transparent: as developers, we have absolutely no intention of causing any issues or compromising your security. We do our best to ensure this application remains safe, clean, and private. 
